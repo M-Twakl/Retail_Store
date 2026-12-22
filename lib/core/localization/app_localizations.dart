@@ -39,7 +39,7 @@ class AppLocalizations {
       'confirmPassword': 'Confirm Password',
       'forgotPassword': 'Forgot Password?',
       'dontHaveAccount': "Don't have an account?",
-      'demoCredentialsHint': 'Demo user: emilys / emilyspassword',
+      'demoCredentialsHint': 'Demo user: emilys / emilyspass',
       'fillDemo': 'Use Demo',
       'shop': 'Shop',
       'explore': 'Explore',
@@ -91,7 +91,7 @@ class AppLocalizations {
       'shortPassword': 'Password must be at least 6 characters',
       'passwordMismatch': 'Passwords do not match',
       'forgotPasswordMessage':
-          'Use demo credentials (emilys / emilyspassword) or sign up for a new account.',
+          'Use demo credentials (emilys / emilyspass) or sign up for a new account.',
       'cardsPlaceholder': 'Saved cards management coming soon.',
     },
     'ar': {
@@ -112,7 +112,7 @@ class AppLocalizations {
       'confirmPassword': 'تأكيد كلمة المرور',
       'forgotPassword': 'نسيت كلمة المرور؟',
       'dontHaveAccount': 'ليس لديك حساب؟',
-      'demoCredentialsHint': 'حساب تجريبي: emilys / emilyspassword',
+      'demoCredentialsHint': 'حساب تجريبي: emilys / emilyspass',
       'fillDemo': 'استخدام التجريبي',
       'shop': 'تسوق',
       'explore': 'استكشف',
@@ -164,7 +164,7 @@ class AppLocalizations {
       'shortPassword': 'يجب أن تكون كلمة المرور 6 أحرف على الأقل',
       'passwordMismatch': 'كلمتا المرور غير متطابقتين',
       'forgotPasswordMessage':
-          'استخدم الحساب التجريبي (emilys / emilyspassword) أو قم بإنشاء حساب جديد.',
+          'استخدم الحساب التجريبي (emilys / emilyspass) أو قم بإنشاء حساب جديد.',
       'cardsPlaceholder': 'إدارة البطاقات المحفوظة قريباً.',
     },
   };

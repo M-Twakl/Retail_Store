@@ -115,7 +115,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       TextButton(
                         onPressed: () {
                           _usernameController.text = 'emilys';
-                          _passwordController.text = 'emilyspassword';
+                          _passwordController.text = 'emilyspass';
                         },
                         child: Text(
                           l10n.tr('fillDemo'),
