@@ -1,80 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
+import 'core/di/injection_container.dart';
 import 'core/localization/app_localizations.dart';
 import 'core/localization/locale_cubit.dart';
-import 'core/network/dio_client.dart';
-import 'core/storage/local_storage_service.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_cubit.dart';
-import 'features/auth/data/datasources/auth_local_datasource.dart';
-import 'features/auth/data/datasources/auth_remote_datasource.dart';
-import 'features/auth/data/repositories/auth_repository_impl.dart';
 import 'features/auth/presentation/cubit/auth_cubit.dart';
-import 'features/cart/data/datasources/cart_local_datasource.dart';
-import 'features/cart/data/datasources/cart_remote_datasource.dart';
-import 'features/cart/data/repositories/cart_repository_impl.dart';
 import 'features/cart/presentation/cubit/cart_cubit.dart';
-import 'features/catalog/data/datasources/catalog_local_datasource.dart';
-import 'features/catalog/data/datasources/catalog_remote_datasource.dart';
-import 'features/catalog/data/repositories/catalog_repository_impl.dart';
 import 'features/catalog/presentation/cubit/catalog_cubit.dart';
-import 'features/orders/data/repositories/orders_repository_impl.dart';
 import 'features/orders/presentation/cubit/orders_cubit.dart';
-import 'features/profile/data/repositories/profile_repository_impl.dart';
 import 'features/profile/presentation/cubit/profile_cubit.dart';
 import 'features/splash/presentation/pages/splash_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final prefs = await SharedPreferences.getInstance();
-  final storage = LocalStorageService(prefs);
-  final dioClient = DioClient(storage);
-
-  runApp(MyApp(storage: storage, dioClient: dioClient));
+  await initDependencies();
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({
-    super.key,
-    required this.storage,
-    required this.dioClient,
-  });
-
-  final LocalStorageService storage;
-  final DioClient dioClient;
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final authRepository = AuthRepositoryImpl(
-      remote: AuthRemoteDataSourceImpl(dioClient.dummyJsonDio),
-      local: AuthLocalDataSourceImpl(storage),
-    );
-    final catalogRepository = CatalogRepositoryImpl(
-      remote: CatalogRemoteDataSourceImpl(dioClient.mealDbDio),
-      local: CatalogLocalDataSourceImpl(storage),
-    );
-    final cartRepository = CartRepositoryImpl(
-      local: CartLocalDataSourceImpl(storage),
-      remote: CartRemoteDataSourceImpl(dioClient.dummyJsonDio),
-    );
-    final ordersRepository = OrdersRepositoryImpl(storage);
-    final profileRepository = ProfileRepositoryImpl(
-      dio: dioClient.dummyJsonDio,
-      storage: storage,
-    );
-
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (_) => ThemeCubit(storage)),
-        BlocProvider(create: (_) => LocaleCubit(storage)),
-        BlocProvider(create: (_) => AuthCubit(authRepository)),
-        BlocProvider(create: (_) => CatalogCubit(catalogRepository)),
-        BlocProvider(create: (_) => CartCubit(cartRepository)),
-        BlocProvider(create: (_) => OrdersCubit(ordersRepository)),
-        BlocProvider(create: (_) => ProfileCubit(profileRepository)),
+        BlocProvider(create: (_) => sl<ThemeCubit>()),
+        BlocProvider(create: (_) => sl<LocaleCubit>()),
+        BlocProvider(create: (_) => sl<AuthCubit>()),
+        BlocProvider(create: (_) => sl<CatalogCubit>()),
+        BlocProvider(create: (_) => sl<CartCubit>()),
+        BlocProvider(create: (_) => sl<OrdersCubit>()),
+        BlocProvider(create: (_) => sl<ProfileCubit>()),
       ],
       child: BlocBuilder<ThemeCubit, ThemeMode>(
         builder: (context, themeMode) {
