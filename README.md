@@ -1,8 +1,33 @@
-# Retail Store — Flutter E-Commerce & Grocery Delivery App
+<p align="center">
+  <img src="assets/images/app_icon.png" alt="Retail Store App Icon" width="96" />
+</p>
+
+<h1 align="center">Retail Store — Flutter E-Commerce & Grocery Delivery App</h1>
 
 A live, production-structured **Flutter** e-commerce and grocery delivery application built with **Clean Architecture**, **BLoC/Cubit** state management, **GetIt** dependency injection, and dual **REST API** integration (**DummyJSON** + **TheMealDB**).
 
 Designed with a focus on scalability, maintainability, and polished user experience—supporting **Light & Dark themes**, **English & Arabic (RTL)** localization, persistent local storage, and custom Android adaptive launcher icons.
+
+---
+
+## Demo & Screenshots
+
+### App Demo
+> *Add your 30–40s screen recording here (on GitHub, drag and drop your `.mp4` file directly into the README editor to embed a playable video).*
+
+<!-- Replace with your GitHub-hosted video URL or local GIF:
+![App Demo](assets/screenshots/demo.gif)
+-->
+
+### Screenshots
+
+| Sign In | Home (Shop) | Explore & Search | Product Details |
+| :---: | :---: | :---: | :---: |
+| <img src="assets/screenshots/signin.png" width="180" /> | <img src="assets/screenshots/home.png" width="180" /> | <img src="assets/screenshots/explore.png" width="180" /> | <img src="assets/screenshots/product_details.png" width="180" /> |
+
+| Cart | Orders | Profile (Dark Mode) | Arabic (RTL) |
+| :---: | :---: | :---: | :---: |
+| <img src="assets/screenshots/cart.png" width="180" /> | <img src="assets/screenshots/orders.png" width="180" /> | <img src="assets/screenshots/profile_dark.png" width="180" /> | <img src="assets/screenshots/home_ar_rtl.png" width="180" /> |
 
 ---
 
