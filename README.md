@@ -56,7 +56,8 @@ The codebase separates concerns into `data`, `domain`, and `presentation` layers
 ## Screenshots & Demo
 
 ### App Demo
-> *Add your 30–40s screen recording here (on GitHub, drag and drop your `.mp4` directly into the README editor to embed a playable video).*
+
+https://github.com/user-attachments/assets/23e19f2b-8021-4f18-98f6-a3a550a7634d
 
 | Sign In | Home (Shop) | Explore & Search | Product Details |
 | :---: | :---: | :---: | :---: |
