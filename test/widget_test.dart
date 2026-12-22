@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:first_iti_project/core/network/dio_client.dart';
-import 'package:first_iti_project/core/storage/local_storage_service.dart';
+import 'package:first_iti_project/core/di/injection_container.dart';
 import 'package:first_iti_project/core/utils/price_helper.dart';
 import 'package:first_iti_project/main.dart';
 
 void main() {
+  setUp(() async {
+    await sl.reset();
+  });
+
   test('PriceHelper generates deterministic formatted prices', () {
     final p1 = PriceHelper.priceFromId('52772');
     final p2 = PriceHelper.priceFromId('52772');
@@ -16,13 +19,12 @@ void main() {
     expect(PriceHelper.format(3.0), equals(r'$3.00'));
   });
 
-  testWidgets('App boots to SplashScreen', (WidgetTester tester) async {
+  testWidgets('App boots to SplashScreen with GetIt DI', (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
-    final storage = LocalStorageService(prefs);
-    final dioClient = DioClient(storage);
+    await initDependencies(prefsOverride: prefs);
 
-    await tester.pumpWidget(MyApp(storage: storage, dioClient: dioClient));
+    await tester.pumpWidget(const MyApp());
     await tester.pump();
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
 
