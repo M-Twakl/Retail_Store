@@ -1,3 +1,9 @@
+
+
+
+
+
+
 <p align="center">
   <img src="assets/images/app_icon.png" alt="Retail Store App Icon" width="96" />
 </p>
@@ -13,11 +19,8 @@ Designed with a focus on scalability, maintainability, and polished user experie
 ## Demo & Screenshots
 
 ### App Demo
-> *Add your 30–40s screen recording here (on GitHub, drag and drop your `.mp4` file directly into the README editor to embed a playable video).*
 
-<!-- Replace with your GitHub-hosted video URL or local GIF:
-![App Demo](assets/screenshots/demo.gif)
--->
+https://github.com/user-attachments/assets/23e19f2b-8021-4f18-98f6-a3a550a7634d
 
 ### Screenshots
 
