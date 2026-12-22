@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 
@@ -10,6 +11,7 @@ class NetworkImageWithFallback extends StatelessWidget {
     this.fit = BoxFit.cover,
     this.borderRadius,
     this.fallbackAsset,
+    this.memCacheSize = 360,
   });
 
   final String imageUrl;
@@ -18,33 +20,34 @@ class NetworkImageWithFallback extends StatelessWidget {
   final BoxFit fit;
   final BorderRadius? borderRadius;
   final String? fallbackAsset;
+  final int? memCacheSize;
 
   @override
   Widget build(BuildContext context) {
     final child = imageUrl.startsWith('http')
-        ? Image.network(
-            imageUrl,
+        ? CachedNetworkImage(
+            imageUrl: imageUrl,
             width: width,
             height: height,
             fit: fit,
-            loadingBuilder: (context, child, loadingProgress) {
-              if (loadingProgress == null) return child;
-              return SizedBox(
-                width: width,
-                height: height,
-                child: const Center(
-                  child: SizedBox(
-                    width: 22,
-                    height: 22,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: AppColors.primaryColor,
-                    ),
+            memCacheWidth: memCacheSize,
+            fadeInDuration: const Duration(milliseconds: 180),
+            placeholder: (context, url) => Container(
+              width: width,
+              height: height,
+              color: AppColors.fillFormField,
+              child: const Center(
+                child: SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: AppColors.primaryColor,
                   ),
                 ),
-              );
-            },
-            errorBuilder: (context, error, stackTrace) => _placeholder(),
+              ),
+            ),
+            errorWidget: (context, url, error) => _placeholder(),
           )
         : Image.asset(
             imageUrl,
