@@ -9,10 +9,9 @@ class CatalogRepositoryImpl implements CatalogRepository {
   final CatalogLocalDataSource _local;
 
   const CatalogRepositoryImpl({
-    required CatalogRemoteDataSource remote,
-    required CatalogLocalDataSource local,
-  })  : _remote = remote,
-        _local = local;
+    required this._remote,
+    required this._local,
+  });
 
   @override
   Future<List<CategoryEntity>> getCategories() => _remote.getCategories();
