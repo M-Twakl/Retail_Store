@@ -2,6 +2,7 @@ class AppAssets {
   AppAssets._();
 
   static const String splashImage = 'assets/images/splash.png';
+  static const String userAvatar = 'assets/images/user_avatar.jpg';
   static const String onBoardingImage = 'assets/images/on_boarding.png';
   static const String signInImage = 'assets/images/signin.png';
   static const String signUpImage = 'assets/images/signup.png';

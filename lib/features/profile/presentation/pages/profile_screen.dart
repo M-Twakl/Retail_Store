@@ -155,10 +155,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         child: ClipOval(
                           child: NetworkImageWithFallback(
-                            imageUrl: user?.image.isNotEmpty == true
-                                ? user!.image
-                                : AppAssets.onBoardingImage,
-                            fallbackAsset: AppAssets.onBoardingImage,
+                            imageUrl: (user != null &&
+                                    user.image.isNotEmpty &&
+                                    !user.image.contains('dummyjson.com/icon'))
+                                ? user.image
+                                : AppAssets.userAvatar,
+                            fallbackAsset: AppAssets.userAvatar,
                             width: 96,
                             height: 96,
                             fit: BoxFit.cover,

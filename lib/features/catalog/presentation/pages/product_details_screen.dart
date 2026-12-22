@@ -74,6 +74,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                               height: 240,
                               width: 240,
                               fit: BoxFit.cover,
+                              memCacheSize: 720,
                               borderRadius: BorderRadius.circular(24),
                             ),
                           ),

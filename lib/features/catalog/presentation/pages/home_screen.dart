@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/constants/app_assets.dart';
@@ -43,7 +44,23 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Scaffold(
       body: SafeArea(
-        child: BlocBuilder<CatalogCubit, CatalogState>(
+        child: BlocConsumer<CatalogCubit, CatalogState>(
+          listener: (context, state) {
+            if (!state.isLoadingHome && state.popularDeals.isNotEmpty) {
+              for (final deal in state.popularDeals.take(5)) {
+                precacheImage(
+                  CachedNetworkImageProvider(deal.thumbnail),
+                  context,
+                );
+              }
+              for (final cat in state.categories.take(5)) {
+                precacheImage(
+                  CachedNetworkImageProvider(cat.thumbnail),
+                  context,
+                );
+              }
+            }
+          },
           builder: (context, state) {
             return RefreshIndicator(
               color: AppColors.primaryColor,
