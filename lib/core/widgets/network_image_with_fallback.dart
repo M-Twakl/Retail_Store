@@ -9,6 +9,7 @@ class NetworkImageWithFallback extends StatelessWidget {
     this.height,
     this.fit = BoxFit.cover,
     this.borderRadius,
+    this.fallbackAsset,
   });
 
   final String imageUrl;
@@ -16,6 +17,7 @@ class NetworkImageWithFallback extends StatelessWidget {
   final double? height;
   final BoxFit fit;
   final BorderRadius? borderRadius;
+  final String? fallbackAsset;
 
   @override
   Widget build(BuildContext context) {
@@ -59,6 +61,14 @@ class NetworkImageWithFallback extends StatelessWidget {
   }
 
   Widget _placeholder() {
+    if (fallbackAsset != null) {
+      return Image.asset(
+        fallbackAsset!,
+        width: width,
+        height: height,
+        fit: fit,
+      );
+    }
     return Container(
       width: width,
       height: height,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/constants/app_assets.dart';
 import '../../../../core/localization/app_localizations.dart';
 import '../../../../core/localization/locale_cubit.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -7,6 +8,7 @@ import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/theme/theme_cubit.dart';
 import '../../../../core/widgets/network_image_with_fallback.dart';
 import '../../../auth/presentation/cubit/auth_cubit.dart';
+import '../../../auth/presentation/cubit/auth_state.dart';
 import '../../../onboarding/presentation/pages/on_boarding_screen.dart';
 import '../cubit/profile_cubit.dart';
 import '../widgets/profile_item_widget.dart';
@@ -130,65 +132,63 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
       body: BlocBuilder<ProfileCubit, ProfileState>(
         builder: (context, state) {
-          final user = state.user;
+          final authState = context.watch<AuthCubit>().state;
+          final user = state.user ??
+              (authState is AuthAuthenticated ? authState.user : null);
           return SingleChildScrollView(
             padding: const EdgeInsets.all(12.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (user != null)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12.0,
-                      vertical: 8.0,
-                    ),
-                    child: Row(
-                      children: [
-                        ClipOval(
-                          child: user.image.isNotEmpty
-                              ? NetworkImageWithFallback(
-                                  imageUrl: user.image,
-                                  width: 60,
-                                  height: 60,
-                                )
-                              : const CircleAvatar(
-                                  radius: 30,
-                                  backgroundColor: AppColors.primaryColor,
-                                  child: Icon(
-                                    Icons.person,
-                                    color: AppColors.whiteColor,
-                                    size: 32,
-                                  ),
-                                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12.0),
+                  child: Column(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(3),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: AppColors.primaryColor,
+                            width: 2.5,
+                          ),
                         ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                user.fullName.isNotEmpty
-                                    ? user.fullName
-                                    : user.username,
-                                style: AppTextStyles.kText20Brown.copyWith(
-                                  color: textColor,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                              Text(
-                                user.email,
-                                style: TextStyle(
-                                  color: AppTextStyles.adaptiveSecondaryColor(
-                                    context,
-                                  ),
-                                ),
-                              ),
-                            ],
+                        child: ClipOval(
+                          child: NetworkImageWithFallback(
+                            imageUrl: user?.image.isNotEmpty == true
+                                ? user!.image
+                                : AppAssets.onBoardingImage,
+                            fallbackAsset: AppAssets.onBoardingImage,
+                            width: 96,
+                            height: 96,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      ),
+                      if (user != null) ...[
+                        const SizedBox(height: 12),
+                        Text(
+                          user.fullName.isNotEmpty
+                              ? user.fullName
+                              : user.username,
+                          style: AppTextStyles.kText20Brown.copyWith(
+                            color: textColor,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          user.email,
+                          style: TextStyle(
+                            color: AppTextStyles.adaptiveSecondaryColor(
+                              context,
+                            ),
                           ),
                         ),
                       ],
-                    ),
+                    ],
                   ),
+                ),
                 const SizedBox(height: 8),
                 ProfileItemWidget(
                   title: l10n.tr('editProfile'),
