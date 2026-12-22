@@ -1,4 +1,3 @@
-import 'package:first_iti_project/core/helpers/app_colors.dart';
 import 'package:flutter/material.dart';
 
 import 'icon_for_counter.dart';

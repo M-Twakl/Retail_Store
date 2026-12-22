@@ -24,7 +24,7 @@ class OnBoarding extends StatelessWidget {
               Image.asset(AppAssets.onBoardingImage, height: 400),
               SizedBox(height: 40),
               Text('Welcome to our app',
-              style: AppTextStyles.kText20Brown,
+              style: AppTextStyles.kText24Brown,
                 textAlign: TextAlign.center,
               ),
               SizedBox(height: 40),
@@ -41,7 +41,7 @@ class OnBoarding extends StatelessWidget {
                     )
                 ),
               ),
-              SizedBox(height: 40),
+              SizedBox(height: 20),
               AppOutlinedButton(
                 text : 'Sign in',
                 onPressed : () => Navigator.of(context).pushReplacement(

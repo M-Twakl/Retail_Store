@@ -16,7 +16,7 @@ class AppOutlinedButton extends StatelessWidget {
             side: BorderSide(color: AppColors.primaryColor, width: 2)
         ),
         child: Text(text,
-          style: TextStyle(fontSize: 17, color: AppColors.primaryColor,),
+          style: TextStyle(fontSize: 22, color: AppColors.primaryColor,),
         )
     );
   }

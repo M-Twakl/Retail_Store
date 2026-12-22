@@ -35,13 +35,14 @@ Widget build(BuildContext context) {
         ),
         hintText: hintText,
         fillColor: AppColors.fillFormField,
+        filled: true,
         hintStyle: TextStyle(
           color: AppColors.formFieldText,
           fontSize: 20,
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(color: AppColors.fillFormField),
+          borderSide: BorderSide(color: AppColors.formFieldText),
         )
     ),
   );

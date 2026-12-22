@@ -3,7 +3,6 @@ import 'package:first_iti_project/core/helpers/app_button.dart';
 import 'package:first_iti_project/core/helpers/app_colors.dart';
 import 'package:first_iti_project/core/helpers/app_text_styles.dart';
 import 'package:first_iti_project/features/home_navigator/screens/orders/orders_view.dart';
-import 'package:first_iti_project/features/widgets/counter.dart';
 import 'package:flutter/material.dart';
 
 import '../../../widgets/cart_item.dart';

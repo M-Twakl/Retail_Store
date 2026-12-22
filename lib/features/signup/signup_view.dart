@@ -1,13 +1,12 @@
 import 'package:first_iti_project/core/helpers/app_assets.dart';
 import 'package:first_iti_project/core/helpers/app_colors.dart';
 import 'package:first_iti_project/core/helpers/app_text_styles.dart';
-import 'package:first_iti_project/features/home_navigator/screens/home_page/home_view.dart';
 import 'package:first_iti_project/features/home_navigator/view.dart';
-import 'package:first_iti_project/features/login/signin_view.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/helpers/app_button.dart';
 import '../../core/helpers/app_form_field.dart';
+import '../on_boarding/on_boarding_view.dart';
 
 class SignupScreen extends StatelessWidget {
   const SignupScreen({super.key});
@@ -18,8 +17,14 @@ class SignupScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: AppColors.whiteColor,
         centerTitle: true,
-        leading: Icon(
-          Icons.arrow_back_ios, color: AppColors.primaryColor,
+        leading: IconButton(
+            icon: Icon(Icons.arrow_back_ios, size: 28),
+            color: AppColors.primaryColor,
+            onPressed: ()=> Navigator.of(context).pushReplacement(
+                MaterialPageRoute(
+                    builder: (context) => OnBoarding()
+                )
+            )
         ),
         title: Text(
           'Sign Up',

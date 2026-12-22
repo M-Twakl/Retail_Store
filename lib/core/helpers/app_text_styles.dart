@@ -12,12 +12,22 @@ class AppTextStyles {
       fontWeight: FontWeight.w700,
       color: AppColors.brownText
   );
+  static const kText24Brown = TextStyle(
+      fontSize: 24,
+      fontWeight: FontWeight.w700,
+      color: AppColors.brownText
+  );
   static const kText17White = TextStyle(
       fontSize: 17,
       color: Colors.white
   );
   static const kText24Primary = TextStyle(
       fontSize: 24,
+      fontWeight: FontWeight.w500,
+      color: AppColors.primaryColor
+  );
+  static const kText28Primary = TextStyle(
+      fontSize: 28,
       fontWeight: FontWeight.w500,
       color: AppColors.primaryColor
   );
