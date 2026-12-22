@@ -42,7 +42,7 @@ class OrdersScreen extends StatelessWidget {
                     : ListView.separated(
                         padding: const EdgeInsets.symmetric(vertical: 10),
                         itemCount: state.ongoingOrders.length,
-                        separatorBuilder: (_, __) => const Divider(),
+                        separatorBuilder: (_, _) => const Divider(),
                         itemBuilder: (context, index) {
                           final order = state.ongoingOrders[index];
                           return OrderItemWidget(
@@ -61,7 +61,7 @@ class OrdersScreen extends StatelessWidget {
                     : ListView.separated(
                         padding: const EdgeInsets.symmetric(vertical: 10),
                         itemCount: state.historyOrders.length,
-                        separatorBuilder: (_, __) => const Divider(),
+                        separatorBuilder: (_, _) => const Divider(),
                         itemBuilder: (context, index) => OrderItemWidget(
                           order: state.historyOrders[index],
                         ),

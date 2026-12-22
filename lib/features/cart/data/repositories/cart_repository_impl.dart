@@ -9,10 +9,9 @@ class CartRepositoryImpl implements CartRepository {
   final CartRemoteDataSource _remote;
 
   const CartRepositoryImpl({
-    required CartLocalDataSource local,
-    required CartRemoteDataSource remote,
-  })  : _local = local,
-        _remote = remote;
+    required this._local,
+    required this._remote,
+  });
 
   @override
   List<CartItemEntity> getCart() => _local.getCart();
